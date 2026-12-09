@@ -141,6 +141,28 @@ test("updates round root settings without serializing nested slide HTML", async 
   assert.match(result, /<p data-custom="answer">custom answer<\/p>/);
 });
 
+test("updates the intro heading after the intro slide was reordered", async () => {
+  const { updateRoundSettings } = await import(moduleUrl);
+  const reordered = fixture.replace(
+    `  <section><h1>Старая тема</h1></section>
+  <section><p data-custom="question">custom question</p></section>`,
+    `  <section><p data-custom="question">custom question</p></section>
+  <section><h1>Старая тема</h1></section>`,
+  );
+
+  const result = updateRoundSettings(reordered, "warmup", {
+    name: "Новая тема",
+    folder: "new-media",
+    count: "7",
+    seconds: "25",
+  });
+
+  assert.match(
+    result,
+    /<section><p data-custom="question">custom question<\/p><\/section>\s*<section><h1>Новая тема<\/h1><\/section>/,
+  );
+});
+
 test("synchronizes round metadata, visible heading, and round list", async () => {
   const { syncRoundPresentation } = await import(moduleUrl);
   const result = syncRoundPresentation(fixture, "warmup", "Новая тема");

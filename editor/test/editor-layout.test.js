@@ -81,7 +81,14 @@ test("places visual templates in an adjacent vertical sidebar", async () => {
   assert.match(script, /<aside id="template-panel" class="panel template-panel">/);
   assert.match(script, /template-panel-content/);
   assert.match(script, /class="\$\{i===ri\?' selected':''\}" data-r=/);
-  assert.match(script, /class="\$\{i===si\?' selected':''\}" data-s=/);
+  assert.match(script, /class="\$\{i===si\?' selected':''\}" draggable="true" data-s=/);
+  assert.match(script, /draggable="true" data-s="\$\{i\}"/);
+  assert.match(script, /data-slide-drop=/);
+  assert.match(script, /function bindSlideSorting\(/);
+  assert.match(script, /if\(draggedSlideIndex===null\)return/);
+  assert.match(script, /if\(!round\|\|from===to\)return false/);
+  assert.match(script, /if\(next===round\)\{si=to;draw\(\);return true\}/);
+  assert.match(script, /put\(q\.index\+q\[0\]\.indexOf\(q\[3\]\),q\[3\]\.length,markup\);s\.textContent='Несохраненные изменения'/);
   assert.match(stylesheet, /#workspace\s*\{[^}]*grid-template-columns:\s*310px\s+190px\s+minmax\(0,\s*1fr\)\s*;/s);
   assert.match(stylesheet, /\.template-panel\s*\{[^}]*overflow:\s*hidden\s*;/s);
   assert.match(stylesheet, /\.panel\s*>\s*button\.selected\s*\{/);

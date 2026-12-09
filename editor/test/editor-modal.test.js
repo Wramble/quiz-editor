@@ -21,6 +21,13 @@ test("uses in-page modals for template selection and editor questions", async ()
   assert.match(script, /document\.querySelector\('#round-settings'\)\.onclick=openThemeSettingsModal/);
   assert.match(script, /event\.stopImmediatePropagation\(\)/);
   assert.match(script, /['"]add-s['"]/);
+  assert.match(script, /submitText:'Добавить после текущего'/);
+  assert.match(page, /id="modal-secondary"/);
+  assert.match(script, /secondaryText:'Добавить в конец'/);
+  assert.match(script, /onSecondary:\(\)=>addTemplate\(selected,'end'\)/);
+  assert.match(script, /modalSecondary\.hidden=!secondaryText/);
+  assert.doesNotMatch(script, /data-template-add-end/);
+  assert.match(script, /addTemplate\(selected,'end'\)/);
   assert.doesNotMatch(script, /\bprompt\s*\(|nativePrompt/);
   assert.match(script, /window\.confirm\(/);
   assert.doesNotMatch(script, /<summary>Настройки темы<\/summary>/);
@@ -62,6 +69,7 @@ test("uses in-page modals for template selection and editor questions", async ()
   assert.match(script, /class="config"><div class="config-title">Настройки слайда<\/div>/);
   assert.doesNotMatch(script, /<details class="config"/);
   assert.match(stylesheet, /\.app-modal\s*{/);
+  assert.match(stylesheet, /\.modal-actions button\[hidden\]\s*\{[^}]*display:\s*none\s*;/);
   assert.match(stylesheet, /\.template-card\s*{/);
   assert.match(stylesheet, /\.media-panel-header\s*{/);
   assert.match(stylesheet, /\.config-title\s*{[^}]*font-weight:\s*700\s*;/);

@@ -1,3 +1,5 @@
+import { slideRanges } from "./slide-order.mjs";
+
 const MARKERS = {
   browserTitle: [
     "<!-- quiz-editor:browser-title:start -->",
@@ -284,30 +286,23 @@ function replaceRoundInDocument(html, roundId, updater) {
   return replaceRange(html, "rounds", updatedContents);
 }
 
-function firstSlideRange(markup) {
-  const tokens = [...markup.matchAll(/<\/?section\b[^>]*>/gi)];
-  let depth = 0;
-  let rootStart = -1;
-  let childStart = -1;
-  for (const token of tokens) {
-    const closing = /^<\//.test(token[0]);
-    if (!closing) {
-      if (depth === 0) rootStart = token.index;
-      else if (depth === 1 && childStart < 0) childStart = token.index;
-      depth += 1;
-      continue;
-    }
-    depth -= 1;
-    if (depth === 1 && childStart >= 0)
-      return { start: childStart, end: token.index + token[0].length };
-    if (depth === 0 && rootStart >= 0 && childStart < 0)
-      return { start: rootStart, end: token.index + token[0].length };
-  }
-  throw new QuizSettingsError("Round does not contain a complete intro slide");
+function firstSlideRange(markup, expectedName = "") {
+  const slides = slideRanges(markup);
+  const expected = String(expectedName).trim();
+  const namedIntro = expected
+    ? slides.find(({ t }) => {
+        const visible = t.replace(/<!--[\s\S]*?-->/g, "");
+        const heading = visible.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i);
+        return heading && textContent(heading[1]) === expected;
+      })
+    : null;
+  const intro = namedIntro || slides[0];
+  if (!intro) throw new QuizSettingsError("Round does not contain a complete intro slide");
+  return { start: intro.start, end: intro.end };
 }
 
-function replaceIntroHeading(inner, name) {
-  const intro = firstSlideRange(inner);
+function replaceIntroHeading(inner, name, expectedName = "") {
+  const intro = firstSlideRange(inner, expectedName);
   const introHtml = inner.slice(intro.start, intro.end);
   const updatedIntro = replaceElementText(introHtml, "h1", name, "round intro");
   return `${inner.slice(0, intro.start)}${updatedIntro}${inner.slice(intro.end)}`;
@@ -375,7 +370,7 @@ function updateRoundBlock({ id, encoded, inner }, settings) {
     );
   let updatedInner = `${inner.slice(0, root.index)}${opening}${inner.slice(root.index + root[0].length)}`;
   const name = String(settings.name ?? decodeRoundName(encoded));
-  updatedInner = replaceIntroHeading(updatedInner, name);
+  updatedInner = replaceIntroHeading(updatedInner, name, decodeRoundName(encoded));
   return roundBlock(id, encodeURIComponent(name), updatedInner);
 }
 
@@ -387,8 +382,12 @@ export function updateRoundSettings(html, roundId, settings) {
 }
 
 export function syncRoundPresentation(html, roundId, name) {
-  const result = replaceRoundInDocument(html, roundId, ({ id, inner }) =>
-    roundBlock(id, encodeURIComponent(String(name)), replaceIntroHeading(inner, name)),
+  const result = replaceRoundInDocument(html, roundId, ({ id, encoded, inner }) =>
+    roundBlock(
+      id,
+      encodeURIComponent(String(name)),
+      replaceIntroHeading(inner, name, decodeRoundName(encoded)),
+    ),
   );
   return syncRoundListRegion(result);
 }

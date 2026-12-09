@@ -16,7 +16,7 @@
     "build:editor": "node editor/build-editor.js",
     "editor": "npm run build:editor && node --watch editor/server.js",
     "pretest:editor": "npm run build:editor",
-    "test:editor": "node --test editor/test/editor-build.test.js editor/test/editor-data.test.js editor/test/editor-export.test.js editor/test/editor-layout.test.js editor/test/editor-media-folders.test.js editor/test/editor-modal.test.js editor/test/editor-round-generation.test.js editor/test/editor-settings-ui.test.js editor/test/editor-static-mode.test.js editor/test/editor-visual-editor.test.js editor/test/file-store.test.js editor/test/quiz-document.test.js editor/test/quiz-model.test.js editor/test/quiz-export.test.js editor/test/quiz-settings.test.js editor/test/server.test.js editor/test/slide-template.test.js editor/test/slide-tools.test.js",
+    "test:editor": "node --test editor/test/editor-build.test.js editor/test/editor-data.test.js editor/test/editor-export.test.js editor/test/editor-layout.test.js editor/test/editor-media-folders.test.js editor/test/editor-modal.test.js editor/test/editor-round-generation.test.js editor/test/editor-settings-ui.test.js editor/test/editor-static-mode.test.js editor/test/editor-visual-editor.test.js editor/test/file-store.test.js editor/test/quiz-document.test.js editor/test/quiz-model.test.js editor/test/quiz-export.test.js editor/test/quiz-settings.test.js editor/test/server.test.js editor/test/slide-order.test.js editor/test/slide-template.test.js editor/test/slide-tools.test.js",
     "build": "gulp build"
   },
   "author": {

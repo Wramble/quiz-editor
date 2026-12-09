@@ -84,6 +84,19 @@ button {
   background: #1b2b40;
   box-shadow: 0 0 0 1px rgb(112 183 255 / 28%);
 }
+.panel > button[data-s] { cursor: grab; }
+.panel > button[data-s].is-dragging { opacity: .45; cursor: grabbing; }
+.slide-drop-zone {
+  height: 5px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  transition: background .12s, border-color .12s;
+}
+.slide-drop-zone.is-drag-over {
+  background: var(--accent);
+  border-color: #b7dcff;
+}
 .media {
   padding: 6px;
   margin: 4px 0;
@@ -274,6 +287,8 @@ button {
 .modal-body { min-height:0; overflow:auto; padding:20px 24px; }
 .modal-actions { display:flex; justify-content:flex-end; gap:10px; padding:14px 24px 20px; border-top:1px solid var(--line); }
 .modal-actions button { width:auto; min-width:110px; margin:0; text-align:center; }
+.modal-actions button[hidden] { display:none; }
+.modal-secondary { border-color:#465269; }
 .modal-primary { border-color:#70aaf4; background:#2d6fbb; }
 .modal-primary:hover { background:#3c84d6; }
 .modal-field { display:grid; gap:8px; color:#b9c5d8; font-weight:600; }
