@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+        <!-- quiz-editor:browser-title:start -->
+        <title>quiz</title>
+        <!-- quiz-editor:browser-title:end -->
+
+        <link rel="stylesheet" href="dist/reset.css">
+        <link rel="stylesheet" href="dist/reveal.css">
+        <!-- quiz-editor:theme:start -->
+        <link rel="stylesheet" href="dist/theme/blood.css">
+        <!-- quiz-editor:theme:end -->
+
+        <!-- Theme used for syntax highlighted code -->
+        <link rel="stylesheet" href="plugin/highlight/monokai.css">
+
+        <style>
+            body.media-loading .reveal {
+                visibility: hidden;
+            }
+
+            #media-loader {
+                align-items: center;
+                background: #191919;
+                color: #fff;
+                display: flex;
+                font-family: sans-serif;
+                inset: 0;
+                justify-content: center;
+                position: fixed;
+                z-index: 10000;
+            }
+
+            #media-loader::before {
+                animation: media-loader-spin 0.8s linear infinite;
+                border: 40px solid rgba(255, 255, 255, 0.25);
+                border-radius: 50%;
+                border-top-color: #fff;
+                content: '';
+                height: 320px;
+                margin-right: 14px;
+                width: 320px;
+            }
+
+            @keyframes media-loader-spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+        </style>
+    </head>
+    <body class="media-loading">
+        <div class="bg"></div>
+        <div class="bg bg2"></div>
+        <div class="bg bg3"></div>
+
+        <div id="media-loader" role="status" aria-live="polite"></div>
+
+        <div style="position: absolute;right: 0;z-index: 9999;display: inline-flex;">
+            <div style="display: grid;">
+            <button onclick="let sound = document.getElementById('audioplayer'); sound.volume = 0.2">20%</button>
+            <button onclick="let sound = document.getElementById('audioplayer'); sound.volume = 1.0">100%</button>
+            </div>
+            <audio preload="none" id="audioplayer" controls loop src="media/back.mp3"></audio>
+        </div>
+
+        <div class="reveal">
+            <div class="slides">
+                <h1 style="position: fixed; top: 0px; left: 0px; " id="number"></h1>
+                <section>
+                    <section>
+                        <!-- quiz-editor:cover:start -->
+                        <h1>Домашний</h1>
+                        <h1>квиз</h1>
+                        <!-- quiz-editor:cover:end -->
+                        <!-- quiz-editor:title:start -->
+                        <h2>Тема</h2>
+                        <!-- quiz-editor:title:end -->
+                    </section>
+                    <section volumehalf>
+                        <!-- quiz-editor:round-list:start -->
+                        <h1>Темы</h1>
+                        <h3 class="fragment fade-up" style="text-align: left;">1. Разминка</h3>
+                        <h3 class="fragment fade-up" style="text-align: left;">2. ранний интернет</h3>
+                        <h3 class="fragment fade-up" style="text-align: left;">3. олдскул</h3>
+                        <h3 class="fragment fade-up" style="text-align: left;">4. youtube</h3>
+                        <h3 class="fragment fade-up" style="text-align: left;">5. вконтакте</h3>
+                        <h3 class="fragment fade-up" style="text-align: left;">6. музыка</h3>
+                        <h3 class="fragment fade-up" style="text-align: left;">7. обожаю это...</h3>
+                        <h3 class="fragment fade-up" style="text-align: left;">8. блиц</h3>
+                        <!-- quiz-editor:round-list:end -->
+                    </section>
+                    <section>
+                        <h1>Правила</h1>
+                        <h2 class="fragment fade-up" style="text-align: left;">1. Не подсматривать</h2>
+                        <h2 class="fragment fade-up" style="text-align: left;">2. Не гуглить</h2>
+                        <h2 class="fragment fade-up" style="text-align: left;">3. Не шазамить</h2>
+                        <h2 class="fragment fade-up" style="text-align: left;">4. Пить побольше ваши напитки</h2>
+                        <h2 class="fragment fade-up" style="text-align: left;">5. Кушать вкусную еду</h2>
+                        <h2 class="fragment fade-up" style="text-align: left;">6. Получать удовольствие</h2>
+                    </section>
+                </section>
+
+                <!-- quiz-editor:rounds:start -->
+                
+                
+                
+                
+                
+                
+                
+                
+                <!-- quiz-editor:rounds:end -->
+                
+                <section>
+                    <section>
+                        <h1>подсчет очков</h1>
+                    </section>
+                </section>
+                <section>
+                    <section start-audio>
+                        <h1>награждение</h1>
+                    </section>
+                </section>
+                <section style="text-align: left;">
+                    <h1>THE END ?</h1>
+                    <p> <br> </p>
+                </section>
+            </div>	
+        </div>
+
+        <script src="dist/reveal.js"></script>
+        <script src="plugin/notes/notes.js"></script>
+        <script src="plugin/markdown/markdown.js"></script>
+        <script src="plugin/highlight/highlight.js"></script>
+        <script>
+            // More info about initialization & config:
+            // - https://revealjs.com/initialization/
+            // - https://revealjs.com/config/
+            Reveal.initialize({
+                width: 1920,
+                height: 1080,
+
+                hash: true,
+            });
+
+        </script>
+        <script type="module">
+            import { initMediaLoader } from './js/utils/media-loader.js';
+
+            initMediaLoader();
+        </script>
+    </body>
+</html>

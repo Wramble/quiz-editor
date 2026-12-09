@@ -1,0 +1,19 @@
+{
+  "files": [
+    "dist/theme/beige.css",
+    "dist/theme/black-contrast.css",
+    "dist/theme/black.css",
+    "dist/theme/blood.css",
+    "dist/theme/dracula.css",
+    "dist/theme/league.css",
+    "dist/theme/moon.css",
+    "dist/theme/night.css",
+    "dist/theme/serif.css",
+    "dist/theme/simple.css",
+    "dist/theme/sky.css",
+    "dist/theme/solarized.css",
+    "dist/theme/white_contrast_compact_verbatim_headers.css",
+    "dist/theme/white-contrast.css",
+    "dist/theme/white.css"
+  ]
+}

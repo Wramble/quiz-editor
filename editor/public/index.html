@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="editor-backend" content="static" />
+<title>Редактор квиза</title>
+<link rel="stylesheet" href="./editor/editor.css" />
+<header>
+  <h1>Редактор квиза</h1>
+  <button id="document-mode">Весь документ</button
+  ><button id="quiz-settings">Настройки квиза</button><button id="save">Сохранить</button><button id="export">Экспорт ZIP</button><span id="status"></span>
+</header>
+<main id="workspace"></main>
+<dialog id="app-modal" class="app-modal">
+  <div class="modal-shell">
+    <div class="modal-header">
+      <div>
+        <div class="modal-eyebrow">Редактор квиза</div>
+        <h2 id="modal-title"></h2>
+      </div>
+      <button id="modal-close" class="modal-close" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div id="modal-body" class="modal-body"></div>
+    <div class="modal-actions">
+      <button id="modal-cancel" type="button">Отмена</button>
+      <button id="modal-submit" class="modal-primary" type="button">Готово</button>
+    </div>
+  </div>
+</dialog>
+<script type="module" src="./editor/editor.js"></script>
