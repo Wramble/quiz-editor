@@ -19,6 +19,10 @@ test("makes visual slide editing the primary mode", async () => {
   assert.match(script, /function bindVisualDropZone\(/);
   assert.match(script, /function handleVisualDrop\(/);
   assert.match(script, /function applyTemplateToCurrentSlide\(/);
+  assert.match(script, /answer-image-music-text/);
+  assert.match(script, /answer-music-two/);
+  assert.match(script, /answer-video-two/);
+  assert.match(script, /textCount/);
   assert.match(script, /stripSectionPresentation/);
   assert.match(script, /function resizeActiveTextHeading\(/);
   assert.match(script, /data-text-size-up/);
