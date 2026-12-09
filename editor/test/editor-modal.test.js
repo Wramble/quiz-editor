@@ -50,6 +50,9 @@ test("uses in-page modals for template selection and editor questions", async ()
   assert.match(script, /id="media-panel" class="media-list"/);
   assert.match(script, /class="media-items"/);
   assert.match(script, /class="media-picker"/);
+  assert.match(script, /let modalBackdropClick=false/);
+  assert.match(script, /appModal\.addEventListener\('pointerdown'/);
+  assert.match(script, /event\.target===appModal&&modalBackdropClick/);
   assert.match(script, /class="media-url-section"/);
   assert.match(script, /class="media-upload-section"/);
   assert.match(stylesheet, /\.media-url-section\s*{/);
