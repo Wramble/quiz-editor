@@ -164,6 +164,10 @@ button {
 .visual-toolbar-head { display:flex; align-items:center; gap:10px; }
 .visual-toolbar-head strong { flex:1; }
 .visual-toolbar-head button { width:auto; margin:0; }
+.visual-text-size { display:flex; align-items:center; gap:6px; }
+.visual-text-size span { flex:1; color:#b9c5d8; font-size:12px; }
+.visual-text-size button { width:32px; height:28px; margin:0; padding:0; }
+.visual-text-size button:disabled { opacity:.45; cursor:not-allowed; }
 .visual-toolbar-hint { color:#9eabc0; font-size:12px; }
 .visual-template-list { display:flex; gap:8px; overflow-x:auto; padding-bottom:2px; }
 .visual-template-card { flex:0 0 118px; display:grid; gap:5px; width:auto; margin:0; padding:6px; border:1px solid #394457; border-radius:8px; background:#121720; color:var(--text); cursor:grab; font-size:11px; }
