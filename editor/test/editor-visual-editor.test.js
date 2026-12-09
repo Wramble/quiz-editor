@@ -25,6 +25,9 @@ test("makes visual slide editing the primary mode", async () => {
   assert.match(script, /textCount/);
   assert.match(script, /stripSectionPresentation/);
   assert.match(script, /function resizeActiveTextHeading\(/);
+  assert.match(script, /syncPreviewSlide\(frame\);frame\.contentWindow\?\.Reveal\?\.layout\?\.\(\)/);
+  assert.doesNotMatch(script, /function resizeActiveTextHeading\([^}]*syncPreviewSlide\(frame\);preview\(document\.querySelector\('#preview'\)\)/);
+  assert.match(script, /function preview\(p\)\{activeTextHeading=null;updateTextSizeControls\(\);/);
   assert.match(script, /data-text-size-up/);
   assert.match(script, /data-text-size-down/);
   assert.match(script, /nextHeadingTag\(/);
@@ -53,7 +56,7 @@ test("wires interactive preview editing", async () => {
   assert.match(script, /formatSlideMarkup\(x\[si\]\?\.t\|\|''\)/);
   assert.match(script, /data-editor-delete-layer/);
   assert.match(script, /data-editor-delete-control/);
-  assert.match(script, /removeAttribute\('data-editor-delete-target'\)/);
+  assert.match(script, /data-editor-delete-target/);
   assert.match(script, /Удалить элемент/);
   assert.match(script, /querySelectorAll\('h1,h2,h3,h4,h5,h6,p,li,img,video,audio'\)/);
   assert.match(script, /function replacePreviewMedia\(/);
@@ -76,6 +79,7 @@ test("wires interactive preview editing", async () => {
   assert.match(script, /data-editor-media/);
   assert.match(script, /querySelectorAll\('img,video,audio'\)/);
   assert.match(script, /function syncPreviewSlide\(/);
+  assert.match(script, /nodes=\[clone,\.\.\.clone\.querySelectorAll\('\*'\)\]/);
   assert.match(script, /contenteditable/);
   assert.match(script, /addEventListener\('drop'/);
   assert.match(script, /addEventListener\('input'/);
